@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="shieldBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3F5A3C"/>
+      <stop offset="100%" stop-color="#2A3D28"/>
+    </linearGradient>
+    <linearGradient id="goldTrim" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D4B06A"/>
+      <stop offset="100%" stop-color="#8C672B"/>
+    </linearGradient>
+  </defs>
+  <path d="M32 4L54 12V30C54 45.2 44.5 55.2 32 60C19.5 55.2 10 45.2 10 30V12L32 4Z" fill="url(#shieldBg)" stroke="url(#goldTrim)" stroke-width="3.5"/>
+  <path d="M18 24C22.5 22.5 27.5 23.2 32 26C36.5 23.2 41.5 22.5 46 24V41.5C41.5 40 36.5 40.7 32 43.5C27.5 40.7 22.5 40 18 41.5V24Z" fill="#F4EEE1" stroke="#B68D40" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M32 26V43.5" stroke="#9A7438" stroke-width="2"/>
+  <rect x="30" y="13" width="4" height="4" fill="#E3C17A"/>
+  <rect x="27" y="16" width="10" height="3" fill="#D4B06A"/>
+  <rect x="30" y="19" width="4" height="3" fill="#B68D40"/>
+</svg>
