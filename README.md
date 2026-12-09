@@ -1,50 +1,49 @@
-# 🎓 QuestBot (Python + Gradio + JWT + JSON + GLM)
+# QuestBot
 
-**QuestBot** es un sitio web de chatbot escolar con diseño medieval estilo Tierra Media y animaciones 8-bit laterales, construido con **Python** y **Gradio 6**, con **registro/login guardado en JSON + autenticación JWT** y conexión en streaming a la **API de GLM (Z.ai / BigModel)**.
+Aplicación web de un chatbot escolar hecha con Python y Gradio. Incluye registro e inicio de sesión de usuarios (guardados en JSON y validados con JWT) y conexión directa a la API de GLM para responder preguntas desde el chat.
 
-## Características
+## Qué incluye el proyecto
 
-- **Autenticación con JSON + JWT (`auth.py`)**:
-  - Registro y login de usuarios con contraseñas hasheadas (`PBKDF2-HMAC-SHA256` + salt) guardadas en `data/users.json`.
-  - Emisión y verificación de tokens **JWT (`HS256`)** con sesión persistente en navegador (`gr.BrowserState`) e historial guardado por usuario en `data/chats.json`.
-- **Interfaz medieval estilo web app real (`app.py`)**:
-  - Página de inicio en dos columnas, barra de navegación fija, avatares vectoriales propios y animaciones 8-bit laterales.
-  - Panel de perfil discreto (`🛡️ Mi cuenta`) con detalles de sesión JWT y opciones avanzadas ocultas por defecto.
-- **Conexión en streaming con GLM (`glm_client.py`)**:
-  - Compatible con **Z.ai Internacional** y **BigModel / Zhipu AI**, con soporte de modo *Thinking* y reintento automático ante saturación temporal (`429`).
+- Registro y login de usuarios en `data/users.json` con contraseñas encriptadas (PBKDF2-SHA256) y sesiones con JWT (`auth.py`).
+- Historial de conversaciones por usuario guardado en `data/chats.json`.
+- Conexión a la API de GLM (Z.ai / BigModel) usando el cliente compatible con OpenAI (`glm_client.py`).
+- Interfaz web hecha con Gradio y estilos personalizados (`app.py`).
 
-## Ejecución local
+## Archivos principales
 
-1. Configura tu archivo `.env` (usa `.env.example` como guía):
-   ```env
-   GLM_API_KEY=tu_api_key_de_glm
-   GLM_BASE_URL=https://api.z.ai/api/paas/v4/
-   GLM_MODEL=glm-4.5-flash
-   JWT_SECRET=tu_clave_secreta_jwt
-   JWT_EXPIRE_HOURS=24
-   ```
-2. Ejecuta:
-   ```powershell
-   .\.venv\Scripts\python.exe app.py
-   ```
-3. Abre [http://127.0.0.1:7860](http://127.0.0.1:7860).
+- `app.py` - interfaz web (login, registro, chat y perfil de cuenta)
+- `auth.py` - manejo de usuarios en JSON, hash de contraseñas y tokens JWT
+- `glm_client.py` - conexión y streaming con la API de GLM
+- `assets/` - logo y avatares en SVG
+- `requirements.txt` - dependencias del proyecto
+- `render.yaml` - configuración para desplegar en Render
 
-## Despliegue público en GitHub + Render (Gratis)
+## Cómo correrlo en local
 
-El proyecto ya incluye `render.yaml` y detección automática de `PORT` y `0.0.0.0` para Render.
+1. Instalar dependencias (recomendado usar entorno virtual):
 
-1. **Sube este proyecto a un repositorio en GitHub** (`.gitignore` protege automáticamente `.env`, `.venv/` y `data/*.json`).
-2. Entra a [https://dashboard.render.com](https://dashboard.render.com) e inicia sesión con GitHub.
-3. Haz clic en **New + → Web Service** (o **New + → Blueprint** si prefieres usar `render.yaml` automáticamente) y selecciona tu repositorio.
-4. Si eliges **Web Service** manual, configura:
-   - **Runtime:** `Python 3`
-   - **Build Command:** `pip install -r requirements.txt`
-   - **Start Command:** `python app.py`
-   - **Instance Type:** `Free`
-5. En la sección **Environment Variables**, agrega:
-   - `PYTHON_VERSION` = `3.12.8`
-   - `GLM_API_KEY` = tu clave de GLM
-   - `GLM_BASE_URL` = `https://api.z.ai/api/paas/v4/`
-   - `GLM_MODEL` = `glm-4.5-flash`
-   - `JWT_SECRET` = una cadena larga y segura (o déjala autogenerar si usas Blueprint)
-6. Pulsa **Deploy Web Service**. En 2–3 minutos Render te dará tu URL pública tipo `https://questbot.onrender.com`.
+```bash
+pip install -r requirements.txt
+```
+
+2. Crear un archivo `.env` tomando como base `.env.example`:
+
+```env
+GLM_API_KEY=tu_api_key
+GLM_BASE_URL=https://api.z.ai/api/paas/v4/
+GLM_MODEL=glm-4.5-flash
+JWT_SECRET=clave_secreta_jwt
+JWT_EXPIRE_HOURS=24
+```
+
+3. Ejecutar la aplicación:
+
+```bash
+python app.py
+```
+
+4. Abrir en el navegador `http://127.0.0.1:7860`.
+
+## Despliegue en Render
+
+El proyecto detecta automáticamente el puerto `PORT` al ejecutarse en Render. Solo se conecta el repositorio de GitHub en Render (como Web Service o Blueprint con `render.yaml`) y se configuran las variables de entorno `GLM_API_KEY`, `GLM_BASE_URL`, `GLM_MODEL` y `JWT_SECRET`.
